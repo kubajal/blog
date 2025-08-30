@@ -1,0 +1,89 @@
+/* Base */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0
+}
+
+body {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 1rem;
+    font: 16px/1.6 system-ui, sans-serif;
+    background: #1b0f1b;
+    color: #eee;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Central content box */
+main {
+    background: rgba(245, 245, 220, .1);
+    border-radius: 8px;
+    padding: 1rem
+}
+
+/* Shared surface styles (cards, input, buttons) */
+:is(#list li, #q, button) {
+    background: #2a2a2a;
+    border-radius: 4px;
+    transition: background .2s;
+}
+
+#list li {
+    margin: .5rem 0;
+    padding: .5rem
+}
+
+#q,
+button {
+    font: inherit;
+    padding: .5rem .8rem;
+    border: 1px solid #333;
+    color: #eee
+}
+
+/* Interactions */
+:is(#list li, button) {
+    cursor: pointer
+}
+
+:is(#list li, #q, button):hover {
+    background: #3a3a3a
+}
+
+/* Make entire row clickable; keep classless */
+#list li a {
+    display: block;
+    color: inherit;
+    text-decoration: none
+}
+
+/* Post title highlight */
+#list strong,
+footer a:hover {
+    color: #4ea1f3;
+    font-weight: 700
+}
+
+#list li:hover strong {
+    color: #7ec8ff
+}
+
+/* Blurred background wash */
+body::before {
+    content: "";
+    position: fixed;
+    inset: -10%;
+    z-index: -2;
+    background:
+        radial-gradient(60vmax 60vmax at 15% 20%, #ff4fa3 0 35%, transparent 45%),
+        radial-gradient(60vmax 60vmax at 85% 85%, #7a3cff 0 30%, transparent 45%);
+    filter: blur(200px);
+    opacity: .4;
+}
+footer a {
+  color:#4ea1f3;           /* same as post title base */
+  text-decoration:none;
+  font-weight:700;
+}
